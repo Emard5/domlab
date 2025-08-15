@@ -71,16 +71,82 @@ topMenuEl.appendChild(menuButton);
 
 const subMenuEl = document.getElementById('sub-menu');
 
-
 subMenuEl.style.height=`100%`;
 
 subMenuEl.style.backgroundColor= `var(--sub-menu-bg)`
 
-subMenuEl.classList.add("flex around");
+subMenuEl.classList.add("flex-around");
 
 subMenuEl.style.position = 'absolute';
 
 subMenuEl.style.top = '0';
 
+const topMenuLinks = topMenuEl.querySelectorAll('a');
 
 
+
+
+
+
+
+function buildSubMenu(subLinks) {
+  subMenuEl.innerHTML = '';
+
+  subLinks.forEach(link => {
+    const subLinkEl = document.createElement('a');
+    subLinkEl.setAttribute('href', link.href);
+    subLinkEl.textContent = link.text;
+    subMenuEl.appendChild(subLinkEl);
+  });
+}
+
+function buildSubMenu(subLinks) {
+  subMenuEl.innerHTML = '';
+  subLinks.forEach(link => {
+    const subLinkEl = document.createElement('a');
+    subLinkEl.setAttribute('href', link.href);
+    subLinkEl.textContent = link.text;
+    subMenuEl.appendChild(subLinkEl);
+  });
+}
+
+topMenuEl.addEventListener('click', function(event) {
+  event.preventDefault();
+
+  if (event.target.tagName !== 'A') return;
+
+  if (event.target.classList.contains('active')) {
+    event.target.classList.remove('active');
+    subMenuEl.style.top = '0';  
+    return;
+  }
+
+  const activeLink = topMenuEl.querySelector('.active');
+  if (activeLink) activeLink.classList.remove('active');
+
+  event.target.classList.add('active');
+
+  const clickedText = event.target.textContent;
+  const menuLinkObj = menuLinks.find(link => link.text === clickedText);
+
+  if (menuLinkObj && menuLinkObj.subLinks) {
+    buildSubMenu(menuLinkObj.subLinks);
+    subMenuEl.style.top = '100%'; 
+  } else {
+    subMenuEl.style.top = '0'; 
+    mainEl.innerHTML = '<h1>About</h1>';
+
+  }
+});
+
+subMenuEl.addEventListener('click', function(event){
+  event.preventDefault();
+  if (event.target.tagName !== 'A') return;
+  subMenuEl.style.top = '0';
+topMenuLinks.forEach(link => {
+  link.classList.remove('active');
+});
+mainEl.innerHTML = `<h1>${event.target.textContent}</h1>`;
+
+
+});
